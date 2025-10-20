@@ -1,0 +1,260 @@
+<div class="page-content">
+  <h2>{{title}}</h2>
+  <p>{{message}}</p>
+
+  <!-- Loading Indicator -->
+  <div
+    ng-if="appState === 'loading' && !mptServiceAvailable"
+    style="
+      background: linear-gradient(90deg, #ff9800, #ffc107);
+      color: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      animation: pulse 1.5s infinite;
+    "
+  >
+    <div style="font-size: 24px; margin-bottom: 10px">⏳</div>
+    <div style="font-size: 16px">{{sdkStatus}}</div>
+    <div style="font-size: 12px; margin-top: 5px; opacity: 0.9">
+      Đang khởi tạo MPT SDK...
+    </div>
+  </div>
+
+  <style>
+    @keyframes pulse {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+  </style>
+
+  <!-- Debug Console Panel -->
+
+  <!-- SDK Status Dashboard -->
+  <div
+    class="sdk-dashboard"
+    style="
+      background: #f0f0f0;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    "
+  >
+    <!-- Call State -->
+    <div
+      style="
+        margin: 15px 0;
+        padding: 10px;
+        background: white;
+        border-radius: 5px;
+      "
+    >
+      <strong>Call State:</strong>
+      <span
+        ng-class="{
+        'badge-success': callState === 'answered',
+        'badge-warning': callState === 'incoming' || callState === 'outgoing',
+        'badge-info': callState === 'connecting'
+      }"
+        style="padding: 5px 10px; border-radius: 3px; display: inline-block"
+      >
+        {{callState | uppercase}}
+      </span>
+      <span ng-if="callType"> | Type: {{callType}}</span>
+    </div>
+
+    <!-- Manual Init Button -->
+    <button
+      ng-click="initSDK()"
+      class="btn btn-primary"
+      style="margin: 10px 5px"
+    >
+      🔄 Reinitialize SDK
+    </button>
+  </div>
+
+  <!-- Login Section -->
+  <div
+    ng-if="appState === 'login'"
+    class="login-section"
+    style="
+      background: #e3f2fd;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    "
+  >
+    <h3>🔐 Login to MPT SDK</h3>
+    <div class="form-group" style="margin: 10px 0">
+      <input
+        type="text"
+        ng-model="loginForm.username"
+        placeholder="Username"
+        class="form-control"
+        style="padding: 10px; width: 100%; max-width: 300px; margin: 5px 0"
+      />
+    </div>
+    <div class="form-group" style="margin: 10px 0">
+      <input
+        type="password"
+        ng-model="loginForm.password"
+        placeholder="Password"
+        class="form-control"
+        style="padding: 10px; width: 100%; max-width: 300px; margin: 5px 0"
+      />
+    </div>
+    <button
+      ng-click="login()"
+      class="btn btn-success"
+      style="margin: 10px 5px; padding: 10px 20px"
+    >
+      ✅ Login
+    </button>
+  </div>
+
+  <!-- Call Controls Section -->
+  <div
+    ng-if="appState === 'connected'"
+    class="call-controls-section"
+    style="
+      background: #e8f5e9;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    "
+  >
+    <h3>📞 Call Controls</h3>
+
+    <!-- Make Call -->
+    <div ng-if="callState === 'idle'" style="margin: 15px 0">
+      <h4>Make a Call:</h4>
+      <input
+        type="text"
+        ng-model="callDestination"
+        placeholder="Enter phone number"
+        class="form-control"
+        style="padding: 10px; width: 100%; max-width: 300px; margin: 5px 0"
+      />
+      <button
+        ng-click="makeCall()"
+        class="btn btn-info"
+        style="margin: 10px 5px; padding: 10px 20px"
+      >
+        📞 Make Call
+      </button>
+    </div>
+
+    <!-- Incoming Call Controls -->
+    <div
+      ng-if="callState === 'incoming'"
+      style="
+        margin: 15px 0;
+        padding: 15px;
+        background: #fff3cd;
+        border-radius: 5px;
+      "
+    >
+      <h4>📲 Incoming {{callType}} Call</h4>
+      <button
+        ng-click="answerCall()"
+        class="btn btn-success"
+        style="margin: 5px; padding: 10px 20px"
+      >
+        ✅ Answer
+      </button>
+      <button
+        ng-click="rejectCall()"
+        class="btn btn-danger"
+        style="margin: 5px; padding: 10px 20px"
+      >
+        ❌ Reject
+      </button>
+    </div>
+
+    <!-- Active Call Controls -->
+    <div
+      ng-if="callState === 'outgoing' || callState === 'connecting' || callState === 'answered'"
+      style="
+        margin: 15px 0;
+        padding: 15px;
+        background: #d1f2eb;
+        border-radius: 5px;
+      "
+    >
+      <h4>🎙️ Call in Progress</h4>
+
+      <!-- Basic Controls -->
+      <div style="margin: 10px 0">
+        <button
+          ng-click="toggleMute()"
+          ng-class="{'btn-warning': isMuted, 'btn-secondary': !isMuted}"
+          style="margin: 5px; padding: 10px 20px"
+        >
+          {{isMuted ? '🔊 Unmute' : '🔇 Mute'}}
+        </button>
+
+        <button
+          ng-click="toggleHold()"
+          ng-class="{'btn-warning': isOnHold, 'btn-secondary': !isOnHold}"
+          style="margin: 5px; padding: 10px 20px"
+        >
+          {{isOnHold ? '▶️ Unhold' : '⏸️ Hold'}}
+        </button>
+
+        <button
+          ng-click="hangupCall()"
+          class="btn btn-danger"
+          style="margin: 5px; padding: 10px 20px"
+        >
+          📴 Hang Up
+        </button>
+      </div>
+
+      <!-- Video Controls (if call type is VIDEO) -->
+      <div
+        ng-if="callType === 'VIDEO'"
+        style="
+          margin: 10px 0;
+          padding: 10px;
+          background: white;
+          border-radius: 5px;
+        "
+      >
+        <strong>Video Controls:</strong><br />
+        <button
+          ng-click="toggleCamera()"
+          ng-class="{'btn-success': isCameraOn, 'btn-secondary': !isCameraOn}"
+          style="margin: 5px; padding: 10px 20px"
+        >
+          {{isCameraOn ? '📹 Camera Off' : '📷 Camera On'}}
+        </button>
+
+        <button
+          ng-click="switchCamera()"
+          class="btn btn-info"
+          style="margin: 5px; padding: 10px 20px"
+        >
+          🔄 Switch Camera
+        </button>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div style="margin: 20px 0">
+      <button
+        ng-click="logout()"
+        class="btn btn-warning"
+        style="padding: 10px 20px"
+      >
+        🚪 Logout
+      </button>
+    </div>
+  </div>
+</div>

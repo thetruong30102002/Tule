@@ -1,0 +1,60 @@
+<div class="page-content">
+  <h2>{{title}}</h2>
+
+  <div class="contact-form">
+    <form ng-submit="submitForm()">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          ng-model="contactForm.name"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          ng-model="contactForm.email"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea
+          id="message"
+          ng-model="contactForm.message"
+          required
+          class="form-control"
+          rows="5"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <button type="button" ng-click="resetForm()" class="btn btn-secondary">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="contact-info">
+    <h3>Get in Touch</h3>
+    <p>
+      Feel free to reach out to us using the form above or through the following
+      channels:
+    </p>
+    <ul>
+      <li>Email: contact@angularjs-app.com</li>
+      <li>Phone: +1 (555) 123-4567</li>
+      <li>Address: 123 Angular Street, JS City, 12345</li>
+    </ul>
+  </div>
+</div>

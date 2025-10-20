@@ -1,0 +1,28 @@
+<div class="page-content">
+  <h2>{{title}}</h2>
+  <p>{{description}}</p>
+
+  <div class="technologies-section">
+    <h3>Technologies Used:</h3>
+    <div class="tech-grid">
+      <div
+        class="tech-card"
+        ng-repeat="tech in technologies"
+        ng-click="showDetails(tech)"
+      >
+        <h4>{{tech.name}} {{tech.version}}</h4>
+        <p>{{tech.description}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h3>Application Info:</h3>
+    <ul>
+      <li><strong>Framework:</strong> AngularJS {{version}}</li>
+      <li><strong>Architecture:</strong> Single Page Application (SPA)</li>
+      <li><strong>Routing:</strong> Client-side routing with ngRoute</li>
+      <li><strong>Animations:</strong> CSS transitions with ngAnimate</li>
+    </ul>
+  </div>
+</div>

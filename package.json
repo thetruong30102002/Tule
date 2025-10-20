@@ -1,0 +1,27 @@
+{
+  "name": "angularjs-app",
+  "version": "1.0.0",
+  "description": "AngularJS 1.8.2 Application",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 3000 -o",
+    "dev": "http-server -p 3000 -o",
+    "serve": "http-server -p 3000 -o",
+    "build": "echo 'No build process needed for AngularJS'"
+  },
+  "keywords": [
+    "angularjs",
+    "javascript",
+    "spa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "angular": "1.8.2",
+    "angular-route": "1.8.2",
+    "angular-animate": "1.8.2"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
